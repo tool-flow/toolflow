@@ -1,0 +1,17 @@
+defaultAction: ASYNC_ALERT
+rules:
+  - id: block-dangerous-shell
+    source: native
+    toolPattern: "^(shell|terminal|exec)"
+    paramPattern: "(rm\\s+-rf|shutdown|mkfs)"
+    action: BLOCK
+
+  - id: flag-db-export
+    source: "*"
+    toolPattern: "(db|sql|export)"
+    action: ASYNC_ALERT
+
+  - id: block-secrets-access
+    source: mcp
+    toolPattern: "(secrets|vault|get_secret)"
+    action: BLOCK

@@ -1,0 +1,15 @@
+{
+  "name": "toolflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Toolflow - Security & Observability Middleware for AI Tools",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "dev": "npm run dev --workspace @toolflow/server",
+    "start": "npm run start --workspace @toolflow/server"
+  }
+}
